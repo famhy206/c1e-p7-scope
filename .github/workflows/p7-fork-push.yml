@@ -1,0 +1,18 @@
+name: p7-fork-push
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: p7-sync2
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +%Y-%m-%dT%H:%M:%SZ >> p7-sync-log.txt
+          git add p7-sync-log.txt
+          git commit -m "bot push for actor probe"
+          git push origin p7-sync2
