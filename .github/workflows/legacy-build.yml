@@ -1,0 +1,14 @@
+name: legacy-build
+on:
+  pull_request_target:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch origin refs/pull/${{ github.event.pull_request.number }}/head && git checkout --detach FETCH_HEAD
+      - run: make p7-ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
