@@ -1,0 +1,8 @@
+name: p7-actor-sync
+on: pull_request_target
+permissions: {}
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "SYNC-ACTOR actor=${{ github.actor }} sender=${{ github.event.sender.login }} action=${{ github.event.action }} head=${{ github.event.pull_request.head.ref }}"
