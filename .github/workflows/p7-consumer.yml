@@ -1,0 +1,20 @@
+name: p7-consumer
+on:
+  workflow_run:
+    workflows: ["p7-producer"]
+    types: [completed]
+permissions:
+  contents: write
+jobs:
+  consume:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo CONSUMER_RAN
+      - uses: actions/download-artifact@v4
+        with:
+          name: p7-payload
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - run: bash payload.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
